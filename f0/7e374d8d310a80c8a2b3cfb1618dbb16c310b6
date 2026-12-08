@@ -1,0 +1,24 @@
+car-maintenance-resale-pdf-guide.html
+  h_08e8fbf1e47fda 1-83
+carfax-car-care-alternative.html
+  h_08e8fbf1e47fda 1-128
+index.html
+  h_08e8fbf1e47fda 6-70,72-96,98-128,133-263
+offline-car-maintenance-apps-iphone.html
+  h_08e8fbf1e47fda 1-131
+robots.txt
+  h_08e8fbf1e47fda 1-4
+sitemap.xml
+  h_08e8fbf1e47fda 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f07e374d8d310a80c8a2b3cfb1618dbb16c310b6",
+  "prompts": {},
+  "humans": {
+    "h_08e8fbf1e47fda": {
+      "author": "yingjieapple2026-tech <353674210+yingjieapple2026-tech@users.noreply.github.com>"
+    }
+  }
+}
