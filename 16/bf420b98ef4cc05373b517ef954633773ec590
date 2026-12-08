@@ -1,0 +1,22 @@
+README.md
+  h_08e8fbf1e47fda 1-8
+index.html
+  h_08e8fbf1e47fda 1-44
+privacy.html
+  h_08e8fbf1e47fda 1-49
+support.html
+  h_08e8fbf1e47fda 1-47
+terms.html
+  h_08e8fbf1e47fda 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "16bf420b98ef4cc05373b517ef954633773ec590",
+  "prompts": {},
+  "humans": {
+    "h_08e8fbf1e47fda": {
+      "author": "yingjieapple2026-tech <353674210+yingjieapple2026-tech@users.noreply.github.com>"
+    }
+  }
+}
