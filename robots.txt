@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yingjieapple2026-tech.github.io/servicebinder-docs/sitemap.xml

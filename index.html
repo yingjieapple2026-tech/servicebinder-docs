@@ -3,42 +3,264 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ServiceBinder — Legal &amp; Support</title>
+  <title>ServiceBinder for iPhone — Offline Car Maintenance Log &amp; Resale PDF Binder</title>
+  <meta name="description" content="ServiceBinder is an offline-first iOS car maintenance log with Apple Vision receipt scanning, Next-Up oil reminders, and clean 1-page + receipt-appendix resale PDF exports. Zero accounts, zero subscriptions." />
+  <link rel="canonical" href="https://yingjieapple2026-tech.github.io/servicebinder-docs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ServiceBinder — Offline Car Service Log &amp; Resale PDF for iPhone" />
+  <meta property="og:description" content="Snap repair receipts offline with Apple Vision OCR, track Next-Up oil change intervals, and export a verified resale PDF binder. No account, no subscription trap." />
+  <meta property="og:url" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ServiceBinder: Car Log & PDF",
+        "operatingSystem": "iOS 17.0+",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Offline-first iPhone car maintenance logbook with on-device Apple Vision receipt OCR, Next-Up oil readiness tracking, and clean 1-page summary or full receipt-appendix resale PDF export. Zero accounts and zero analytics SDKs.",
+        "url": "https://yingjieapple2026-tech.github.io/servicebinder-docs/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Tier (1 Vehicle, Up to 5 Full Service Logs w/ Offline Receipt OCR)",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Lifetime Pro (One-Time Unlock: Unlimited Vehicles, Unlimited Logs, Clean Resale PDF & CSV)",
+            "price": "19.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ServiceBinder require an account or upload repair receipts to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ServiceBinder stores all vehicles, service logs, and receipt images locally on your iPhone using SwiftData. Apple Vision OCR runs entirely on-device so nothing leaves your phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included for free vs. Lifetime Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tier includes 1 vehicle and up to 5 full service logs with offline Apple Vision receipt OCR, Next-Up oil interval tracking, instant search/filtering, and watermarked PDF previews. Lifetime Pro is a one-time $19.99 purchase (no recurring subscription) that unlocks unlimited vehicles, unlimited service logs, clean unwatermarked 1-Page Summary and Full Receipt-Packet PDFs, and CSV export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is inside the Full Resale Packet PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Page 1 is an executive 1-page vehicle summary showing mileage span, 12-month and lifetime spend, and a chronological service table. Following pages print a numbered appendix (R1, R2, etc.) with your attached repair receipt photos."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
-    :root { color-scheme: light dark; --bg: #ffffff; --fg: #111827; --muted: #4b5563; --card: #f9fafb; --border: #e5e7eb; --accent: #2563eb; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0f172a; --fg: #f8fafc; --muted: #94a3b8; --card: #1e293b; --border: #334155; --accent: #60a5fa; } }
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #0f172a;
+      --muted: #475569;
+      --card: #f8fafc;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #15803d;
+      --good-soft: #f0fdf4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --card: #1e293b;
+        --border: #334155;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+        --good: #4ade80;
+        --good-soft: #052e16;
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
-    h1 { font-size: 1.9rem; margin: 0 0 8px; }
-    .sub { color: var(--muted); margin: 0 0 28px; }
-    .grid { display: grid; gap: 14px; }
-    a.card { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; }
-    a.card:hover { border-color: var(--accent); }
-    .card strong { display: block; font-size: 1.05rem; color: var(--accent); margin-bottom: 4px; }
-    .card span { color: var(--muted); font-size: 0.94rem; }
-    footer { margin-top: 36px; font-size: 0.85rem; color: var(--muted); }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.65; }
+    main { max-width: 860px; margin: 0 auto; padding: 40px 20px 72px; }
+    nav.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 36px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    nav.topbar .brand { font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; }
+    nav.topbar .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; }
+    a { color: var(--accent); }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.55rem); line-height: 1.18; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 22px; max-width: 680px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 40px; }
+    .btn-primary { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: #ffffff; font-weight: 600; text-decoration: none; }
+    .btn-secondary { display: inline-block; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-weight: 600; text-decoration: none; }
+    h2 { font-size: 1.4rem; margin: 42px 0 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    th { background: rgba(37, 99, 235, 0.08); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .guide-list { display: grid; gap: 12px; }
+    a.guide-card { display: block; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; }
+    a.guide-card:hover { border-color: var(--accent); }
+    a.guide-card strong { display: block; color: var(--accent); margin-bottom: 4px; font-size: 1.02rem; }
+    a.guide-card span { color: var(--muted); font-size: 0.92rem; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 600; cursor: pointer; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
+    footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 14px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>ServiceBinder</h1>
-    <p class="sub">Offline-first iOS utility. Your records stay on your iPhone.</p>
-    <div class="grid">
-      <a class="card" href="./privacy.html">
-        <strong>Privacy Policy</strong>
-        <span>On-device storage commitment, zero analytics/ad SDKs, zero account collection.</span>
-      </a>
-      <a class="card" href="./terms.html">
-        <strong>Terms of Use (EULA)</strong>
-        <span>Subscription &amp; one-time unlock terms, Apple billing, cancellation, and disclaimers.</span>
-      </a>
-      <a class="card" href="./support.html">
-        <strong>Support &amp; FAQ</strong>
-        <span>Restore purchases, PDF export help, data ownership, and direct contact email.</span>
-      </a>
-    </div>
-    <footer>Last updated: December 2026 &middot; Contact: yingjieapple2026@163.com</footer>
+    <nav class="topbar" aria-label="Primary Navigation">
+      <a class="brand" href="./index.html">ServiceBinder</a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#guides">Guides</a>
+        <a href="./support.html">Support</a>
+      </div>
+    </nav>
+
+    <header>
+      <span class="pill">iOS 17+ Pure-Native Utility · Offline First</span>
+      <h1>Keep Every Car Receipt &amp; Resale PDF on Your iPhone — Zero Accounts.</h1>
+      <p class="lead">ServiceBinder helps private car owners log maintenance in seconds with offline Apple Vision receipt OCR, track Next-Up oil intervals, and export a clean 1-page summary or full receipt-appendix PDF when selling privately.</p>
+      <div class="cta-row">
+        <!-- APP_STORE_URL_PLACEHOLDER: replace span/href once App Store URL goes live -->
+        <span class="btn-primary" aria-label="Coming Soon on the iOS App Store">Coming Soon on the iOS App Store (TestFlight Next)</span>
+        <a class="btn-secondary" href="./offline-car-maintenance-apps-iphone.html">Compare Offline iPhone Apps</a>
+      </div>
+    </header>
+
+    <section id="features">
+      <h2>Built for Real Garages &amp; Private-Party Resale</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>1. Offline Apple Vision Receipt Scan</h3>
+          <p>Attach a repair invoice or snap a shop receipt. Apple Vision parses shop name, total cost ($ or £), odometer, date, and service type locally on-device — nothing ever uploads to a server.</p>
+        </article>
+        <article class="card">
+          <h3>2. Next-Up Oil Change Readiness</h3>
+          <p>See miles and months remaining toward your next oil service at a glance, with optional local iOS reminders when your interval approaches.</p>
+        </article>
+        <article class="card">
+          <h3>3. Two Clean Resale PDF Exports</h3>
+          <p>Export a crisp 1-page executive summary for quick buyer previews, or a Full Resale Packet PDF with numbered appendix pages (R1, R2...) showing your receipt photos.</p>
+        </article>
+        <article class="card">
+          <h3>4. 2-Second Service Desk Lookup</h3>
+          <p>Filter by Oil, Tires, Brakes, Inspection, Battery, or Fluid — or search shop names and warranty notes while standing at the service counter.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Transparent Free Tier &amp; One-Time Lifetime Unlock</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Free Forever</th>
+            <th>Lifetime Pro ($19.99 Once)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vehicles</td>
+            <td>1 vehicle</td>
+            <td>Unlimited vehicles</td>
+          </tr>
+          <tr>
+            <td>Service logs &amp; offline Apple Vision receipt OCR</td>
+            <td>Up to 5 full logs (OCR + photos included)</td>
+            <td>Unlimited service logs</td>
+          </tr>
+          <tr>
+            <td>Next-Up oil readiness, reminders &amp; search</td>
+            <td>Included</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>1-Page Summary &amp; Full Receipt-Packet PDF</td>
+            <td>Watermarked preview</td>
+            <td>Clean unwatermarked export</td>
+          </tr>
+          <tr>
+            <td>CSV full history export</td>
+            <td>—</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <td>Account login, ads, or monthly subscription</td>
+            <td>None</td>
+            <td>None (pay once, keep forever)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="guides">
+      <h2>Car Maintenance &amp; Private Resale Guides</h2>
+      <div class="guide-list">
+        <a class="guide-card" href="./carfax-car-care-alternative.html">
+          <strong>CARFAX Car Care Alternative for iPhone (Offline, No Account, No Ads)</strong>
+          <span>Why privacy-focused owners avoid cloud service portals and keep receipts locally instead.</span>
+        </a>
+        <a class="guide-card" href="./car-maintenance-resale-pdf-guide.html">
+          <strong>How to Build a Car Maintenance PDF Binder Before Selling Privately</strong>
+          <span>What private buyers and pre-purchase inspectors look for — and how to turn faded thermal slips into one clean packet.</span>
+        </a>
+        <a class="guide-card" href="./offline-car-maintenance-apps-iphone.html">
+          <strong>Best Offline Car Maintenance Log Apps for iPhone (2026 Comparison)</strong>
+          <span>An honest breakdown of ServiceBinder, CARFAX Car Care, Simply Auto, Drivvo, and AUTOsist.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Does ServiceBinder work completely offline without creating an account?</summary>
+        <p>Yes. All vehicle profiles, maintenance records, and compressed receipt photos are stored locally on your iPhone with SwiftData. There is no account creation, no analytics SDK, and no backend dependency.</p>
+      </details>
+      <details>
+        <summary>Which regions and units are supported?</summary>
+        <p>ServiceBinder supports both miles (mi) and kilometers (km) per vehicle, and automatically adapts display currency and receipt OCR parsing for USD ($), CAD/AUD/NZD ($), and GBP (£), including MM/DD/YYYY and DD/MM/YYYY shop receipts.</p>
+      </details>
+      <details>
+        <summary>Why a one-time Lifetime Pro unlock instead of a subscription?</summary>
+        <p>You only service your car a few times a year. Charging a monthly subscription for local record keeping makes little sense when your data lives directly on your iPhone.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>ServiceBinder &middot; Last updated December 2026 &middot; Contact: <a href="mailto:yingjieapple2026@163.com">yingjieapple2026@163.com</a></span>
+      <div class="links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="./support.html">Support</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </footer>
   </main>
 </body>
 </html>
