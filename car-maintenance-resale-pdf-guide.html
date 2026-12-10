@@ -6,16 +6,55 @@
   <title>How to Build a Car Maintenance PDF Binder for Resale — ServiceBinder</title>
   <meta name="description" content="Step-by-step guide to turning faded thermal auto shop receipts into a clean 1-page car service history PDF and receipt appendix before selling your vehicle privately." />
   <link rel="canonical" href="https://yingjieapple2026-tech.github.io/servicebinder-docs/car-maintenance-resale-pdf-guide.html" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 96x96" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta name="apple-itunes-app" data-campaign="aeo_resale_pdf" content="app-id=6844773832, affiliate-data=ct=aeo_resale_pdf" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ServiceBinder" />
+  <meta property="og:title" content="How to Build a Car Maintenance PDF Binder for Resale — ServiceBinder" />
+  <meta property="og:description" content="Turn faded thermal auto shop receipts into a 1-page car service history PDF and numbered receipt appendix before selling privately." />
+  <meta property="og:url" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/car-maintenance-resale-pdf-guide.html" />
+  <meta property="og:image" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Build a Car Maintenance PDF Binder for Resale" />
+  <meta name="twitter:description" content="Turn faded thermal shop slips into a clean 1-page timeline + numbered receipt packet PDF on iPhone." />
+  <meta name="twitter:image" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/og-card.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher",
+        "name": "Jie Ying Tools",
+        "url": "https://yingjieapple2026-tech.github.io/servicebinder-docs/",
+        "logo": "https://yingjieapple2026-tech.github.io/servicebinder-docs/icon-192x192.png",
+        "sameAs": [
+          "https://github.com/yingjieapple2026-tech",
+          "https://www.youtube.com/@jieying-tools",
+          "https://dev.to/jieying_dev",
+          "https://x.com/Yingjiereac"
+        ]
+      },
+      {
         "@type": "Article",
         "headline": "How to Build a Car Maintenance PDF Binder Before Selling Your Car Privately",
         "datePublished": "2026-12-08",
-        "dateModified": "2026-12-08",
-        "author": { "@type": "Organization", "name": "ServiceBinder" },
+        "dateModified": "2026-12-10",
+        "author": { "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher" },
+        "publisher": { "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher" },
+        "about": {
+          "@type": "SoftwareApplication",
+          "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#app",
+          "name": "ServiceBinder: Car Log & PDF",
+          "operatingSystem": "iOS 17.0+",
+          "applicationCategory": "UtilitiesApplication",
+          "sameAs": [
+            "https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832",
+            "https://www.indiehackers.com/product/servicebinder"
+          ]
+        },
         "mainEntityOfPage": "https://yingjieapple2026-tech.github.io/servicebinder-docs/car-maintenance-resale-pdf-guide.html"
       },
       {
@@ -35,8 +74,8 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg: #ffffff; --fg: #0f172a; --muted: #475569; --card: #f8fafc; --border: #e2e8f0; --accent: #2563eb; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --fg: #f8fafc; --muted: #94a3b8; --card: #1e293b; --border: #334155; --accent: #60a5fa; } }
+    :root { color-scheme: light dark; --bg: #ffffff; --fg: #0f172a; --muted: #475569; --card: #f8fafc; --border: #e2e8f0; --accent: #2563eb; --btn-fg: #ffffff; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --fg: #f8fafc; --muted: #94a3b8; --card: #1e293b; --border: #334155; --accent: #60a5fa; --btn-fg: #0b1120; } }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; }
     main { max-width: 760px; margin: 0 auto; padding: 40px 20px 68px; }
@@ -45,6 +84,7 @@
     h2 { margin-top: 32px; font-size: 1.25rem; }
     .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
     .box { padding: 18px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin: 20px 0; }
+    .btn-primary { display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--accent); color: var(--btn-fg); font-weight: 600; text-decoration: none; margin-top: 10px; }
     footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
   </style>
 </head>
@@ -68,6 +108,7 @@
 
     <h2>How ServiceBinder Automates This Offline on iPhone</h2>
     <p><a href="./index.html">ServiceBinder</a> scans your receipt photo offline using Apple Vision OCR to extract shop name, total cost, odometer, date, and service type, then renders two layouts natively on iPhone: a crisp <strong>1-Page Summary PDF</strong> or the <strong>Full Resale Packet PDF</strong> with numbered receipt appendix pages.</p>
+    <p><a class="btn-primary" data-campaign="aeo_resale_pdf" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?ct=aeo_resale_pdf&amp;mt=8" target="_blank" rel="noopener">Try ServiceBinder Free on the App Store (1 Car &amp; 5 Receipt Logs)</a></p>
 
     <h2>Explore More</h2>
     <ul>

@@ -8,21 +8,63 @@
   <title>ServiceBinder for iPhone — Offline Car Maintenance Log &amp; Resale PDF Binder</title>
   <meta name="description" content="ServiceBinder is an offline-first iOS car maintenance log with Apple Vision receipt scanning, Next-Up oil reminders, and clean 1-page + receipt-appendix resale PDF exports. Zero accounts, zero subscriptions." />
   <link rel="canonical" href="https://yingjieapple2026-tech.github.io/servicebinder-docs/" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 96x96" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta name="apple-itunes-app" data-campaign="aeo_home" content="app-id=6844773832, affiliate-data=ct=aeo_home" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ServiceBinder" />
   <meta property="og:title" content="ServiceBinder — Offline Car Service Log &amp; Resale PDF for iPhone" />
   <meta property="og:description" content="Keep your own car repair history on iPhone. Scan shop receipts offline with Apple Vision and export a 1-page timeline with attached receipt photos a buyer can check." />
   <meta property="og:url" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/" />
+  <meta property="og:image" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ServiceBinder — Offline Car Service Log &amp; Resale PDF for iPhone" />
+  <meta name="twitter:description" content="Scan repair receipts offline with Apple Vision and export a clean 1-page timeline + numbered receipt packet PDF. Zero accounts, zero subscriptions." />
+  <meta name="twitter:image" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/og-card.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher",
+        "name": "Jie Ying Tools",
+        "url": "https://yingjieapple2026-tech.github.io/servicebinder-docs/",
+        "logo": "https://yingjieapple2026-tech.github.io/servicebinder-docs/icon-192x192.png",
+        "sameAs": [
+          "https://github.com/yingjieapple2026-tech",
+          "https://www.youtube.com/@jieying-tools",
+          "https://dev.to/jieying_dev",
+          "https://x.com/Yingjiereac"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#website",
+        "name": "ServiceBinder",
+        "url": "https://yingjieapple2026-tech.github.io/servicebinder-docs/",
+        "publisher": { "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher" }
+      },
+      {
         "@type": "SoftwareApplication",
+        "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#app",
         "name": "ServiceBinder: Car Log & PDF",
         "operatingSystem": "iOS 17.0+",
         "applicationCategory": "UtilitiesApplication",
         "description": "Offline-first iPhone car maintenance logbook with on-device Apple Vision receipt OCR, Next-Up oil readiness tracking, and clean 1-page summary or full receipt-appendix resale PDF export. Zero accounts and zero analytics SDKs.",
         "url": "https://yingjieapple2026-tech.github.io/servicebinder-docs/",
+        "publisher": { "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher" },
+        "sameAs": [
+          "https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832",
+          "https://www.indiehackers.com/product/servicebinder"
+        ],
+        "subjectOf": [
+          "https://dev.to/jieying_dev/how-i-built-a-100-offline-iphone-receipt-scanner-multi-page-pdf-engine-with-apple-vision-25gf",
+          "https://youtube.com/shorts/_uLTnMmAGCE"
+        ],
         "downloadUrl": "https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832",
         "installUrl": "https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832",
         "offers": [
@@ -81,6 +123,7 @@
       --card: #f8fafc;
       --border: #e2e8f0;
       --accent: #2563eb;
+      --btn-fg: #ffffff;
       --accent-soft: #eff6ff;
       --good: #15803d;
       --good-soft: #f0fdf4;
@@ -93,6 +136,7 @@
         --card: #1e293b;
         --border: #334155;
         --accent: #60a5fa;
+        --btn-fg: #0b1120;
         --accent-soft: #172554;
         --good: #4ade80;
         --good-soft: #052e16;
@@ -109,7 +153,7 @@
     h1 { font-size: clamp(1.9rem, 4vw, 2.55rem); line-height: 1.18; margin: 0 0 14px; letter-spacing: -0.02em; }
     .lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 22px; max-width: 680px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 40px; }
-    .btn-primary { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: #ffffff; font-weight: 600; text-decoration: none; }
+    .btn-primary { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
     .btn-secondary { display: inline-block; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-weight: 600; text-decoration: none; }
     h2 { font-size: 1.4rem; margin: 42px 0 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -155,7 +199,7 @@
       <h1>When a buyer asks when the brakes were done, show them the receipt.</h1>
       <p class="lead">Keep the date, mileage, and shop invoice together on your iPhone — 100% offline with zero accounts. Try 1 vehicle and 5 full service entries free, including Apple Vision receipt scanning.</p>
       <div class="cta-row">
-        <a class="btn-primary" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832" target="_blank" rel="noopener">Get ServiceBinder on the App Store</a>
+        <a class="btn-primary" data-campaign="aeo_home" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?ct=aeo_home&amp;mt=8" target="_blank" rel="noopener">Get ServiceBinder on the App Store</a>
         <a class="btn-secondary" href="#sample-record">See a Sample Service Record</a>
       </div>
     </header>
