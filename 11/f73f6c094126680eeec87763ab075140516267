@@ -1,0 +1,36 @@
+car-maintenance-resale-pdf-guide.html
+  h_08e8fbf1e47fda 9-22,27-39,44-57,77-78,87,111
+carfax-car-care-alternative.html
+  h_08e8fbf1e47fda 9-22,27-39,44-57,85-86,95-97,112-114,161
+index.html
+  h_08e8fbf1e47fda 11-16,18,22-26,31-50,53,59-67,126,139,156,202
+llms.txt
+  h_08e8fbf1e47fda 1-18
+offline-car-maintenance-apps-iphone.html
+  h_08e8fbf1e47fda 9-22,27-39,44-57,77-78,91-92,104-106,160
+privacy.html
+  h_08e8fbf1e47fda 7-17
+robots.txt
+  h_08e8fbf1e47fda 1-15
+scripts/qa_check.py
+  h_08e8fbf1e47fda 1-163
+scripts/set_provider_token.py
+  h_08e8fbf1e47fda 1-62
+sitemap.xml
+  h_08e8fbf1e47fda 5,9,13,17
+support.html
+  h_08e8fbf1e47fda 7-18
+terms.html
+  h_08e8fbf1e47fda 7-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "11f73f6c094126680eeec87763ab075140516267",
+  "prompts": {},
+  "humans": {
+    "h_08e8fbf1e47fda": {
+      "author": "yingjieapple2026-tech <353674210+yingjieapple2026-tech@users.noreply.github.com>"
+    }
+  }
+}
