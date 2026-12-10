@@ -1,0 +1,14 @@
+index.html
+  h_08e8fbf1e47fda 11,24-25,129-134,152-154,156-157,161-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "093b1eeae08037d129102c71ac06a475e4c97d0c",
+  "prompts": {},
+  "humans": {
+    "h_08e8fbf1e47fda": {
+      "author": "yingjieapple2026-tech <353674210+yingjieapple2026-tech@users.noreply.github.com>"
+    }
+  }
+}
