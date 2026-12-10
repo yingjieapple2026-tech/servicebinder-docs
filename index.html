@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://yingjieapple2026-tech.github.io/servicebinder-docs/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ServiceBinder — Offline Car Service Log &amp; Resale PDF for iPhone" />
-  <meta property="og:description" content="Snap repair receipts offline with Apple Vision OCR, track Next-Up oil change intervals, and export a verified resale PDF binder. No account, no subscription trap." />
+  <meta property="og:description" content="Keep your own car repair history on iPhone. Scan shop receipts offline with Apple Vision and export a 1-page timeline with attached receipt photos a buyer can check." />
   <meta property="og:url" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/" />
   <script type="application/ld+json">
   {
@@ -21,6 +21,8 @@
         "applicationCategory": "UtilitiesApplication",
         "description": "Offline-first iPhone car maintenance logbook with on-device Apple Vision receipt OCR, Next-Up oil readiness tracking, and clean 1-page summary or full receipt-appendix resale PDF export. Zero accounts and zero analytics SDKs.",
         "url": "https://yingjieapple2026-tech.github.io/servicebinder-docs/",
+        "downloadUrl": "https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832",
+        "installUrl": "https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832",
         "offers": [
           {
             "@type": "Offer",
@@ -124,6 +126,12 @@
     details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
     summary { font-weight: 600; cursor: pointer; }
     details p { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .sample-box { padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 36px; }
+    .sample-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .sample-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--good); background: var(--good-soft); padding: 3px 9px; border-radius: 999px; }
+    .sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .sample-slip { padding: 14px 16px; border-radius: 10px; border: 1px dashed var(--border); background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; line-height: 1.55; }
+    .sample-note { margin: 12px 0 0; font-size: 0.84rem; color: var(--muted); }
     footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer .links { display: flex; flex-wrap: wrap; gap: 14px; }
   </style>
@@ -141,15 +149,35 @@
     </nav>
 
     <header>
-      <span class="pill">iOS 17+ Pure-Native Utility · Offline First</span>
-      <h1>Keep Every Car Receipt &amp; Resale PDF on Your iPhone — Zero Accounts.</h1>
-      <p class="lead">ServiceBinder helps private car owners log maintenance in seconds with offline Apple Vision receipt OCR, track Next-Up oil intervals, and export a clean 1-page summary or full receipt-appendix PDF when selling privately.</p>
+      <span class="pill">Now on the App Store · US · CA · AU · NZ · UK · iOS 17+</span>
+      <h1>When a buyer asks when the brakes were done, show them the receipt.</h1>
+      <p class="lead">Keep the date, mileage, and shop invoice together on your iPhone — 100% offline with zero accounts. Try 1 vehicle and 5 full service entries free, including Apple Vision receipt scanning.</p>
       <div class="cta-row">
-        <!-- APP_STORE_URL_PLACEHOLDER: replace span/href once App Store URL goes live -->
-        <span class="btn-primary" aria-label="Coming Soon on the iOS App Store">Coming Soon on the iOS App Store (TestFlight Next)</span>
-        <a class="btn-secondary" href="./offline-car-maintenance-apps-iphone.html">Compare Offline iPhone Apps</a>
+        <a class="btn-primary" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832" target="_blank" rel="noopener">Get ServiceBinder on the App Store</a>
+        <a class="btn-secondary" href="#sample-record">See a Sample Service Record</a>
       </div>
     </header>
+
+    <section id="sample-record" class="sample-box" aria-label="Fictional sample service record">
+      <div class="sample-head">
+        <strong>Sample Entry + Attached Shop Receipt (Fictional Example)</strong>
+        <span class="sample-tag">Included in Resale PDF Appendix R2</span>
+      </div>
+      <div class="sample-grid">
+        <div>
+          <p style="margin:0 0 6px;"><strong>2021 Honda CR-V EX-L &middot; Front Brakes</strong></p>
+          <p style="margin:0;color:var(--muted);font-size:0.93rem;">Date: Sep 14, 2026 &middot; Odometer: 48,120 mi<br>Shop: Precision Auto Works &middot; Cost: $342.80<br>Notes: Front ceramic pads &amp; rotors replaced; 24-mo parts warranty.</p>
+        </div>
+        <div class="sample-slip">
+          PRECISION AUTO WORKS (SAMPLE)<br>
+          DATE: 09/14/2026 &nbsp; ODO: 48,120 MI<br>
+          FRONT BRAKE PADS + ROTORS .... $318.00<br>
+          SHOP SUPPLIES + TAX ........... $24.80<br>
+          <strong>TOTAL PAID .................... $342.80</strong>
+        </div>
+      </div>
+      <p class="sample-note">Fictional demo data — zero personal details or VIN exposed. Owner-maintained service history stored locally on your iPhone; attached shop receipts let a buyer verify dates and mileage directly.</p>
+    </section>
 
     <section id="features">
       <h2>Built for Real Garages &amp; Private-Party Resale</h2>
