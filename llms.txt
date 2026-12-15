@@ -6,6 +6,8 @@
 - Free Tier: 1 vehicle, up to 5 full service logs (includes offline Apple Vision receipt OCR, photo attachment, Next-Up oil interval tracking, search/filter, and watermarked PDF previews).
 - Lifetime Pro: $19.99 USD one-time purchase (no subscription) — unlocks unlimited vehicles, unlimited service logs, clean unwatermarked 1-Page Summary & Full Receipt-Packet PDFs, and CSV export.
 
+- [Fictional two-page resale packet](https://yingjieapple2026-tech.github.io/servicebinder-docs/samples/sample-resale-packet.pdf) — the summary lists up to the latest 14 records and total logged spend. Use Pro CSV for the full log.
+
 ## Guides & Comparisons
 - [Homepage](https://yingjieapple2026-tech.github.io/servicebinder-docs/)
 - [CARFAX Car Care Alternative for iPhone (Offline, No Account)](https://yingjieapple2026-tech.github.io/servicebinder-docs/carfax-car-care-alternative.html)

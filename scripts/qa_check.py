@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import argparse
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -90,6 +91,16 @@ def main() -> int:
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     assert_ok("id6844773832" in llms and "$19.99" in llms, "llms.txt missing core product facts")
 
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--require-attribution", action="store_true")
+    strict = parser.parse_args().require_attribution
+    tokens = set()
+    sample = ROOT / "samples/sample-resale-packet.pdf"
+    assert_ok(sample.read_bytes().startswith(b"%PDF-"), "Missing PDF sample")
+    home = (ROOT / "index.html").read_text()
+    for fact in ("Jul 4, 2026", "44,890 mi", "Valley Honda Service", "$345", "R2", "latest 14", "./samples/sample-resale-packet.pdf#page=2"):
+        assert_ok(fact in home, f"Sample mismatch: {fact}")
+    assert_ok("$342.80" not in home and "12-month and lifetime" not in home, "Old sample or spend claim")
     html_files = sorted(ROOT.glob("*.html"))
     assert_ok(len(html_files) == 7, f"Expected 7 HTML files, got {len(html_files)}")
     expected_canonicals = {ORIGIN if p.name == "index.html" else ORIGIN + p.name for p in html_files}
@@ -127,6 +138,11 @@ def main() -> int:
                 )
                 qs = parse_qs(parsed.query, strict_parsing=True)
                 assert_ok(qs.get("ct") == [ct] and qs.get("mt") == ["8"], f"{path.name}: bad query params {qs}")
+                banner_query = parse_qs(banner.partition("affiliate-data=")[2], strict_parsing=True)
+                assert_ok(banner_query.get("ct") == [ct] and qs.get("pt") == banner_query.get("pt"), f"{path.name}: campaign mismatch")
+                if strict:
+                    assert_ok("pt" in qs, f"{path.name}: missing App Store Connect provider token")
+                tokens.add(tuple(qs.get("pt", [])))
                 if "pt" in qs:
                     assert_ok(len(qs["pt"]) == 1 and bool(re.fullmatch(r"[0-9]{1,15}", qs["pt"][0])), f"{path.name}: invalid pt={qs['pt']}")
 
@@ -155,6 +171,9 @@ def main() -> int:
                 walk(json.loads(raw))
             assert_ok(has_pub and has_app and PUBLISHER_ID in ids_defined and APP_ID in ids_defined, f"{path.name}: incomplete publisher/app entity graph")
 
+    assert_ok(len(tokens) == 1, "Inconsistent campaign tokens across pages")
+    if () in tokens:
+        print("PENDING — App Store Connect provider token required for attribution")
     print("PASS — servicebinder-docs verified (7 HTML pages, AAA dark CTA contrast, exact canonicals, relative favicons, Smart App Banners, strict ct/mt query, clean Publisher vs SoftwareApplication Schema)")
     return 0
 

@@ -106,7 +106,7 @@
             "name": "What is inside the Full Resale Packet PDF?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Page 1 is an executive 1-page vehicle summary showing mileage span, 12-month and lifetime spend, and a chronological service table. Following pages print a numbered appendix (R1, R2, etc.) with your attached repair receipt photos."
+              "text": "Page 1 is an executive 1-page vehicle summary showing mileage span, total logged spend and up to the latest 14 service records. Use the Pro CSV export for the full log. Following pages print a numbered appendix (R1, R2, etc.) with your attached repair receipt photos."
             }
           }
         ]
@@ -180,12 +180,17 @@
     .sample-note { margin: 12px 0 0; font-size: 0.84rem; color: var(--muted); }
     footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer .links { display: flex; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 540px) {
+      th, td { padding: 9px 6px; overflow-wrap: anywhere; vertical-align: top; }
+      .sample-grid { grid-template-columns: minmax(0, 1fr); }
+      .sample-slip { overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
   <main>
     <nav class="topbar" aria-label="Primary Navigation">
-      <a class="brand" href="./index.html">ServiceBinder</a>
+      <a class="brand" href="./">ServiceBinder</a>
       <div class="links">
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
@@ -200,29 +205,28 @@
       <p class="lead">Keep the date, mileage, and shop invoice together on your iPhone — 100% offline with zero accounts. Try 1 vehicle and 5 full service entries free, including Apple Vision receipt scanning.</p>
       <div class="cta-row">
         <a class="btn-primary" data-campaign="aeo_home" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?ct=aeo_home&amp;mt=8" target="_blank" rel="noopener">Get ServiceBinder on the App Store</a>
-        <a class="btn-secondary" href="#sample-record">See a Sample Service Record</a>
+        <a class="btn-secondary" href="./samples/sample-resale-packet.pdf#page=2">View the sample receipt packet (PDF)</a>
       </div>
     </header>
 
     <section id="sample-record" class="sample-box" aria-label="Fictional sample service record">
       <div class="sample-head">
         <strong>Sample Entry + Attached Shop Receipt (Fictional Example)</strong>
-        <span class="sample-tag">Included in Resale PDF Appendix R2</span>
+        <span class="sample-tag"><a href="./samples/sample-resale-packet.pdf#page=2">Find R2 on page 2 of the sample PDF</a></span>
       </div>
       <div class="sample-grid">
         <div>
           <p style="margin:0 0 6px;"><strong>2021 Honda CR-V EX-L &middot; Front Brakes</strong></p>
-          <p style="margin:0;color:var(--muted);font-size:0.93rem;">Date: Sep 14, 2026 &middot; Odometer: 48,120 mi<br>Shop: Precision Auto Works &middot; Cost: $342.80<br>Notes: Front ceramic pads &amp; rotors replaced; 24-mo parts warranty.</p>
+          <p style="margin:0;color:var(--muted);font-size:0.93rem;">Jul 4, 2026 &middot; 44,890 mi<br>Valley Honda Service &middot; $345<br>Brakes — Front Brake Pads + Rotor Resurface</p>
         </div>
         <div class="sample-slip">
-          PRECISION AUTO WORKS (SAMPLE)<br>
-          DATE: 09/14/2026 &nbsp; ODO: 48,120 MI<br>
-          FRONT BRAKE PADS + ROTORS .... $318.00<br>
-          SHOP SUPPLIES + TAX ........... $24.80<br>
-          <strong>TOTAL PAID .................... $342.80</strong>
+          VALLEY HONDA SERVICE (SAMPLE)<br>
+          JUL 4, 2026 &middot; 44,890 MI<br>
+          FRONT BRAKE PADS + ROTOR RESURFACE<br>
+          <strong>R2 &middot; TOTAL $345</strong>
         </div>
       </div>
-      <p class="sample-note">Fictional demo data — zero personal details or VIN exposed. Owner-maintained service history stored locally on your iPhone; attached shop receipts let a buyer verify dates and mileage directly.</p>
+      <p class="sample-note">This fictional packet shows the buyer’s view. Check the R2 row on page 1 against the receipt on page 2. Preview with a watermark for free. Lifetime Pro unlocks clean sharing and CSV export for a one-time purchase ($19.99 in the US, local App Store prices vary).</p>
     </section>
 
     <section id="features">
@@ -319,6 +323,10 @@
       <details>
         <summary>Which regions and units are supported?</summary>
         <p>ServiceBinder supports both miles (mi) and kilometers (km) per vehicle, and automatically adapts display currency and receipt OCR parsing for USD ($), CAD/AUD/NZD ($), and GBP (£), including MM/DD/YYYY and DD/MM/YYYY shop receipts.</p>
+      </details>
+      <details>
+        <summary>Which records are in the PDF?</summary>
+        <p>Page 1 shows mileage, total logged spend and up to the latest 14 service records. The full packet adds a numbered receipt appendix. Use the Pro CSV export for the full log.</p>
       </details>
       <details>
         <summary>Why a one-time Lifetime Pro unlock instead of a subscription?</summary>
