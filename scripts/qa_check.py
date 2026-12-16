@@ -21,6 +21,7 @@ AEO_PAGES = {
 }
 PUBLISHER_ID = ORIGIN + "#publisher"
 APP_ID = ORIGIN + "#app"
+BLOCKED_DOMAINS = ("fonts.googleapis.com", "fonts.gstatic.com", "clarity.ms")
 
 
 class PageInspector(HTMLParser):
@@ -79,6 +80,15 @@ def assert_ok(cond: bool, msg: str) -> None:
 
 
 def main() -> int:
+    for path in sorted(ROOT.iterdir()):
+        if path.suffix.lower() not in {".html", ".css", ".js"} or not path.is_file():
+            continue
+        source = path.read_text(encoding="utf-8").lower()
+        for domain in BLOCKED_DOMAINS:
+            # Match the domain and its subdomains, but not lookalike hostnames.
+            match = re.search(rf"(?<![\w-]){re.escape(domain)}(?![\w-]|\.[\w-])", source)
+            assert_ok(not match, f"{path.name}: blocked third-party domain {domain}")
+
     for icon in ("favicon.ico", "favicon-48x48.png", "favicon-96x96.png", "icon-192x192.png", "apple-touch-icon.png", "og-card.png"):
         p = ROOT / icon
         assert_ok(p.is_file() and p.stat().st_size >= 64, f"Missing or tiny asset: {icon}")
