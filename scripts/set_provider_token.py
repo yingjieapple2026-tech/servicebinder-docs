@@ -46,14 +46,15 @@ def main() -> int:
         return 2
     pt = sys.argv[1].strip()
     updated = 0
-    for html_path in sorted(ROOT.glob("*.html")):
+    all_html = sorted([*ROOT.glob("*.html"), *ROOT.glob("tools/*/index.html")])
+    for html_path in all_html:
         raw = html_path.read_text(encoding="utf-8")
         step1 = ANCHOR_RE.sub(lambda m: stamp_anchor(m, pt), raw)
         step2 = BANNER_RE.sub(lambda m: stamp_banner(m, pt), step1)
         if step2 != raw:
             html_path.write_text(step2, encoding="utf-8")
             updated += 1
-            print(f"Updated pt={pt} in {html_path.name}")
+            print(f"Updated pt={pt} in {html_path.relative_to(ROOT)}")
     print(f"Done: updated {updated} HTML file(s).")
     return 0
 

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Prepare &amp; Redact Car Service Records for Bring a Trailer &amp; Cars &amp; Bids — ServiceBinder</title>
+  <meta name="description" content="How to photograph, pixel-flatten personal addresses/card numbers, strip EXIF GPS location, and organize car repair receipts for Bring a Trailer, Cars &amp; Bids, and private enthusiast sales." />
+  <link rel="canonical" href="https://yingjieapple2026-tech.github.io/servicebinder-docs/prepare-service-records-bring-a-trailer-cars-and-bids.html" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 96x96" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta name="apple-itunes-app" data-campaign="aeo_bat_records" content="app-id=6844773832, affiliate-data=pt=129954473&amp;ct=aeo_bat_records" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ServiceBinder" />
+  <meta property="og:title" content="How to Prepare &amp; Redact Car Service Records for Bring a Trailer &amp; Cars &amp; Bids" />
+  <meta property="og:description" content="Mask your home street address, phone, card digits, and EXIF GPS metadata from shop invoices while keeping VIN, mileage, and mechanical work verifiable." />
+  <meta property="og:url" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/prepare-service-records-bring-a-trailer-cars-and-bids.html" />
+  <meta property="og:image" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Preparing Redacted Car Service Records for Bring a Trailer &amp; Cars &amp; Bids" />
+  <meta name="twitter:description" content="Avoid contrast-recoverable phone highlighter marks and EXIF GPS leaks when uploading car repair invoices." />
+  <meta name="twitter:image" content="https://yingjieapple2026-tech.github.io/servicebinder-docs/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher",
+        "name": "Jie Ying Tools",
+        "url": "https://yingjieapple2026-tech.github.io/servicebinder-docs/",
+        "logo": "https://yingjieapple2026-tech.github.io/servicebinder-docs/icon-192x192.png",
+        "sameAs": [
+          "https://github.com/yingjieapple2026-tech",
+          "https://www.youtube.com/@jieying-tools",
+          "https://dev.to/jieying_dev",
+          "https://x.com/Yingjiereac"
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "How to Prepare and Redact Car Service Records for Bring a Trailer and Cars & Bids",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher" },
+        "publisher": { "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#publisher" },
+        "about": {
+          "@type": "SoftwareApplication",
+          "@id": "https://yingjieapple2026-tech.github.io/servicebinder-docs/#app",
+          "name": "ServiceBinder: Car Log & PDF",
+          "operatingSystem": "iOS 17.0+",
+          "applicationCategory": "UtilitiesApplication",
+          "sameAs": [
+            "https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832",
+            "https://www.indiehackers.com/product/servicebinder"
+          ]
+        },
+        "mainEntityOfPage": "https://yingjieapple2026-tech.github.io/servicebinder-docs/prepare-service-records-bring-a-trailer-cars-and-bids.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is phone photo highlighter markup unsafe for redacting car repair invoices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mobile highlighter brushes apply semi-transparent strokes even after multiple passes, allowing viewers to brighten shadows and read home addresses underneath. Camera originals also retain EXIF GPS coordinates unless raster-flattened into a new image."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which details must stay visible on auction service records?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the repair shop name, invoice date, vehicle VIN, odometer reading, part numbers, and technician labor notes unredacted so bidders can verify the maintenance chronologically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg: #ffffff; --fg: #0f172a; --muted: #475569; --card: #f8fafc; --border: #e2e8f0; --accent: #1d4ed8; --btn-fg: #ffffff; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --fg: #f8fafc; --muted: #94a3b8; --card: #1e293b; --border: #334155; --accent: #60a5fa; --btn-fg: #0b1120; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; }
+    main { max-width: 780px; margin: 0 auto; padding: 40px 20px 68px; }
+    a { color: var(--accent); }
+    h1 { font-size: clamp(1.7rem, 3.5vw, 2.2rem); line-height: 1.22; margin: 12px 0; }
+    h2 { margin-top: 32px; font-size: 1.25rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .direct-answer { font-size: 1.05rem; font-weight: 500; margin-bottom: 22px; }
+    .box { padding: 18px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+    th { font-weight: 600; background: rgba(29, 78, 216, 0.08); }
+    tr:last-child td { border-bottom: 0; }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .btn-primary { display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--accent); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
+    .btn-secondary { display: inline-block; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-weight: 600; text-decoration: none; }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="./">&larr; Back to ServiceBinder</a></p>
+    <h1>How to Prepare &amp; Redact Car Service Records for Bring a Trailer and Cars &amp; Bids</h1>
+    <p class="meta">Updated December 19, 2026 &middot; Auction &amp; Private Sale Prep Guide</p>
+
+    <p class="direct-answer">To safely publish car repair receipts on Bring a Trailer, Cars &amp; Bids, or private enthusiast forums, raster-flatten solid opaque rectangles over personal street addresses, phone numbers, payment card digits, and optional wholesale costs—while stripping camera EXIF GPS tags and leaving the shop header, VIN, date, odometer reading, and part numbers sharp.</p>
+
+    <div class="box">
+      <strong>Try It Now (Free &amp; 100% Local):</strong> Use our <a href="./tools/receipt-redaction/"><strong>Browser Car Receipt Redactor &amp; Flipper Profit Workbench</strong></a> to black out addresses and costs in 10 seconds without uploading your invoice to any cloud server.
+    </div>
+
+    <h2>What to Redact vs. What Bidders Need to Verify</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Invoice Element</th>
+          <th>Action</th>
+          <th>Why It Matters for Resale Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Home Street Address &amp; Previous Owner Name</strong></td>
+          <td>Redact (Solid Opaque)</td>
+          <td>Protects where a high-value car is garaged and prevents auction specialist rejection for exposed third-party PII.</td>
+        </tr>
+        <tr>
+          <td><strong>Phone, Email &amp; Card Last-4 / Auth Code</strong></td>
+          <td>Redact (Solid Opaque)</td>
+          <td>Eliminates spam and payment identifier exposure in public 200-photo auction galleries.</td>
+        </tr>
+        <tr>
+          <td><strong> camera EXIF / GPS Location Tags</strong></td>
+          <td>Strip Completely</td>
+          <td>Smartphone photos taken on your kitchen counter embed exact latitude and longitude inside JPEG APP1 headers.</td>
+        </tr>
+        <tr>
+          <td><strong>Wholesale / Recon Dollar Totals (Optional)</strong></td>
+          <td>Seller Choice</td>
+          <td>Flippers and dealers often hide wholesale trade pricing while proving OEM parts and labor were completed.</td>
+        </tr>
+        <tr>
+          <td><strong>Shop Name, Date, VIN, Odometer &amp; Part Codes</strong></td>
+          <td><strong>Keep 100% Unmasked</strong></td>
+          <td>Never alter dates, mileage, or mechanical notes—verifiable chronology is what adds $1,000+ in bidder confidence.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3 Common Redaction Mistakes That Leak Seller Privacy</h2>
+    <ol>
+      <li><strong>Using iPhone Photos highlighter brushes:</strong> Standard marker/highlighter strokes remain partially translucent; shifting exposure and contrast sliders in any photo viewer reveals the street address underneath.</li>
+      <li><strong>Placing a black rectangle over a PDF without flattening:</strong> Vector boxes drawn in basic PDF editors leave selectable text underneath that anyone can copy-paste.</li>
+      <li><strong>Uploading raw invoices to cloud AI portals:</strong> Sending unredacted invoices containing your home address and VIN to third-party servers defeats the purpose of privacy redaction—and paying $49 per single vehicle adds unnecessary selling friction.</li>
+    </ol>
+
+    <h2>Workflow: Free Single-Slip Web Redactor &rarr; Offline iPhone Binder</h2>
+    <p>If you have 1 to 3 major invoices (such as an IMS bearing retrofit, timing belt service, or brake job), run each photo through our free <a href="./tools/receipt-redaction/">local HTML5 Canvas Receipt Redactor</a> to download EXIF-free flattened JPEGs ready for your auction gallery.</p>
+    <p>If you maintain an ongoing garage or flip multiple vehicles a year, <a href="./">ServiceBinder for iPhone</a> lets you scan receipts 100% offline with Apple Vision and export a 1-page chronological summary plus numbered <code>R1, R2...</code> receipt appendix PDFs—with 1 vehicle and 5 full logs free forever, and a one-time $19.99 Lifetime Pro unlock for unlimited cars.</p>
+
+    <div class="cta-pair">
+      <a class="btn-primary" href="./tools/receipt-redaction/">Open Free Local Receipt Redactor &rarr;</a>
+      <a class="btn-secondary" data-campaign="aeo_bat_records" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?pt=129954473&amp;ct=aeo_bat_records&amp;mt=8" target="_blank" rel="noopener">Get ServiceBinder on iPhone (Free 5-Log Trial) ↗</a>
+    </div>
+
+    <h2>Related Guides</h2>
+    <ul>
+      <li><a href="./intakedrive-vs-flipodo-vs-servicebinder.html">IntakeDrive vs. Flipodo vs. ServiceBinder (2026 Resale &amp; Flipper Comparison)</a></li>
+      <li><a href="./car-maintenance-resale-pdf-guide.html">How to Build a Car Maintenance PDF Binder Before Selling Privately</a></li>
+      <li><a href="./carfax-car-care-alternative.html">CARFAX Car Care Alternative for iPhone (Offline, No Account)</a></li>
+    </ul>
+
+    <footer>
+      <a href="./">Home</a> &middot; <a href="./tools/receipt-redaction/">Receipt Redactor</a> &middot; <a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./support.html">Support</a>
+    </footer>
+  </main>
+</body>
+</html>

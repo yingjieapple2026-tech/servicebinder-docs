@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Offline SEO/GEO/Attribution QA gate for servicebinder-docs."""
+"""Offline SEO/GEO/Attribution QA gate for servicebinder-docs (10 HTML pages incl. /tools/receipt-redaction/)."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
-import argparse
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://yingjieapple2026-tech.github.io/servicebinder-docs/"
 AEO_PAGES = {
     "index.html": "aeo_home",
+    "tools/receipt-redaction/index.html": "receipt_redaction_v1",
+    "prepare-service-records-bring-a-trailer-cars-and-bids.html": "aeo_bat_records",
+    "intakedrive-vs-flipodo-vs-servicebinder.html": "aeo_flipper_cmp",
     "carfax-car-care-alternative.html": "aeo_carfax_alt",
     "car-maintenance-resale-pdf-guide.html": "aeo_resale_pdf",
     "offline-car-maintenance-apps-iphone.html": "aeo_offline_cmp",
@@ -79,15 +82,23 @@ def assert_ok(cond: bool, msg: str) -> None:
         raise AssertionError(msg)
 
 
+def canonical_for_rel(rel: str) -> str:
+    if rel == "index.html":
+        return ORIGIN
+    if rel.endswith("/index.html"):
+        return ORIGIN + rel[: -len("index.html")]
+    return ORIGIN + rel
+
+
 def main() -> int:
-    for path in sorted(ROOT.iterdir()):
-        if path.suffix.lower() not in {".html", ".css", ".js"} or not path.is_file():
+    html_files = sorted([*ROOT.glob("*.html"), *ROOT.glob("tools/*/index.html")])
+    for path in [*html_files, *sorted(ROOT.glob("*.css")), *sorted(ROOT.glob("*.js"))]:
+        if not path.is_file():
             continue
         source = path.read_text(encoding="utf-8").lower()
         for domain in BLOCKED_DOMAINS:
-            # Match the domain and its subdomains, but not lookalike hostnames.
             match = re.search(rf"(?<![\w-]){re.escape(domain)}(?![\w-]|\.[\w-])", source)
-            assert_ok(not match, f"{path.name}: blocked third-party domain {domain}")
+            assert_ok(not match, f"{path.relative_to(ROOT)}: blocked third-party domain {domain}")
 
     for icon in ("favicon.ico", "favicon-48x48.png", "favicon-96x96.png", "icon-192x192.png", "apple-touch-icon.png", "og-card.png"):
         p = ROOT / icon
@@ -99,7 +110,7 @@ def main() -> int:
     assert_ok(f"Sitemap: {ORIGIN}sitemap.xml" in robots, "robots.txt missing Sitemap URL")
 
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
-    assert_ok("id6844773832" in llms and "$19.99" in llms, "llms.txt missing core product facts")
+    assert_ok("id6844773832" in llms and "$19.99" in llms and "tools/receipt-redaction/" in llms, "llms.txt missing core product facts")
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-attribution", action="store_true")
@@ -107,56 +118,57 @@ def main() -> int:
     tokens = set()
     sample = ROOT / "samples/sample-resale-packet.pdf"
     assert_ok(sample.read_bytes().startswith(b"%PDF-"), "Missing PDF sample")
-    home = (ROOT / "index.html").read_text()
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
     for fact in ("Jul 4, 2026", "44,890 mi", "Valley Honda Service", "$345", "R2", "latest 14", "./samples/sample-resale-packet.pdf#page=2"):
         assert_ok(fact in home, f"Sample mismatch: {fact}")
     assert_ok("$342.80" not in home and "12-month and lifetime" not in home, "Old sample or spend claim")
-    html_files = sorted(ROOT.glob("*.html"))
-    assert_ok(len(html_files) == 7, f"Expected 7 HTML files, got {len(html_files)}")
-    expected_canonicals = {ORIGIN if p.name == "index.html" else ORIGIN + p.name for p in html_files}
+
+    assert_ok(len(html_files) == 10, f"Expected 10 HTML files, got {len(html_files)}")
+    expected_canonicals = {canonical_for_rel(p.relative_to(ROOT).as_posix()) for p in html_files}
 
     sitemap_root = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     locs = [n.text.strip() for n in sitemap_root.iter() if n.tag.endswith("loc") and n.text]
-    assert_ok(len(locs) == 7 and set(locs) == expected_canonicals, "sitemap.xml URLs do not match exact 7 canonicals")
+    assert_ok(len(locs) == 10 and set(locs) == expected_canonicals, f"sitemap.xml URLs do not match exact 10 canonicals: {set(locs) ^ expected_canonicals}")
 
     for path in html_files:
+        rel = path.relative_to(ROOT).as_posix()
         p = PageInspector()
         p.feed(path.read_text(encoding="utf-8"))
-        expected_canonical = ORIGIN if path.name == "index.html" else ORIGIN + path.name
-        assert_ok(len(p.titles) == 1 and bool(p.titles[0]), f"{path.name}: missing <title>")
-        assert_ok(p.canonicals == [expected_canonical], f"{path.name}: bad canonical {p.canonicals}")
-        assert_ok(len(p.favicons) >= 2, f"{path.name}: missing favicon links")
+        expected_canonical = canonical_for_rel(rel)
+        assert_ok(len(p.titles) == 1 and bool(p.titles[0]), f"{rel}: missing <title>")
+        assert_ok(p.canonicals == [expected_canonical], f"{rel}: bad canonical {p.canonicals}")
+        assert_ok(len(p.favicons) >= 2, f"{rel}: missing favicon links")
         for fav in p.favicons:
-            assert_ok(fav.startswith("./"), f"{path.name}: icon href {fav} must be subpath-relative './...'")
-            resolved = (ROOT / fav[2:]).resolve()
-            assert_ok(resolved.is_file() and resolved.stat().st_size >= 64, f"{path.name}: broken icon target {fav}")
-        assert_ok(p.h1_count == 1, f"{path.name}: expected 1 H1, got {p.h1_count}")
+            assert_ok(fav.startswith("./") or fav.startswith("../"), f"{rel}: icon href {fav} must be relative")
+            resolved = (path.parent / fav).resolve()
+            assert_ok(resolved.is_file() and resolved.stat().st_size >= 64, f"{rel}: broken icon target {fav}")
+        assert_ok(p.h1_count == 1, f"{rel}: expected 1 H1, got {p.h1_count}")
         for m in ("description", "og:title", "og:image", "twitter:card"):
-            assert_ok(m in p.meta, f"{path.name}: missing meta {m}")
+            assert_ok(m in p.meta, f"{rel}: missing meta {m}")
 
-        if path.name in AEO_PAGES:
-            ct = AEO_PAGES[path.name]
+        if rel in AEO_PAGES:
+            ct = AEO_PAGES[rel]
             banner = p.meta.get("apple-itunes-app", "")
-            assert_ok("app-id=6844773832" in banner and f"ct={ct}" in banner, f"{path.name}: Smart App Banner missing app-id or ct={ct}")
-            assert_ok(len(p.campaign_anchors) >= 1, f"{path.name}: missing [data-campaign] anchor")
+            assert_ok("app-id=6844773832" in banner and f"ct={ct}" in banner, f"{rel}: Smart App Banner missing app-id or ct={ct}")
+            assert_ok(len(p.campaign_anchors) >= 1, f"{rel}: missing [data-campaign] anchor")
             for camp, href in p.campaign_anchors:
-                assert_ok(camp == ct, f"{path.name}: unexpected data-campaign={camp} (expected {ct})")
+                assert_ok(camp == ct, f"{rel}: unexpected data-campaign={camp} (expected {ct})")
                 parsed = urlsplit(href)
                 assert_ok(
                     parsed.hostname == "apps.apple.com" and parsed.path.rstrip("/").endswith("/id6844773832"),
-                    f"{path.name}: invalid App Store href {href}",
+                    f"{rel}: invalid App Store href {href}",
                 )
                 qs = parse_qs(parsed.query, strict_parsing=True)
-                assert_ok(qs.get("ct") == [ct] and qs.get("mt") == ["8"], f"{path.name}: bad query params {qs}")
+                assert_ok(qs.get("ct") == [ct] and qs.get("mt") == ["8"], f"{rel}: bad query params {qs}")
                 banner_query = parse_qs(banner.partition("affiliate-data=")[2], strict_parsing=True)
-                assert_ok(banner_query.get("ct") == [ct] and qs.get("pt") == banner_query.get("pt"), f"{path.name}: campaign mismatch")
+                assert_ok(banner_query.get("ct") == [ct] and qs.get("pt") == banner_query.get("pt"), f"{rel}: campaign mismatch")
                 if strict:
-                    assert_ok("pt" in qs, f"{path.name}: missing App Store Connect provider token")
+                    assert_ok("pt" in qs, f"{rel}: missing App Store Connect provider token")
                 tokens.add(tuple(qs.get("pt", [])))
                 if "pt" in qs:
-                    assert_ok(len(qs["pt"]) == 1 and bool(re.fullmatch(r"[0-9]{1,15}", qs["pt"][0])), f"{path.name}: invalid pt={qs['pt']}")
+                    assert_ok(len(qs["pt"]) == 1 and bool(re.fullmatch(r"[0-9]{1,15}", qs["pt"][0])), f"{rel}: invalid pt={qs['pt']}")
 
-            assert_ok(len(p.jsonld_blocks) >= 1, f"{path.name}: missing JSON-LD")
+            assert_ok(len(p.jsonld_blocks) >= 1, f"{rel}: missing JSON-LD")
             ids_defined: set[str] = set()
             has_pub = has_app = False
 
@@ -166,10 +178,10 @@ def main() -> int:
                     if "@id" in obj and len(obj) > 1:
                         ids_defined.add(obj["@id"])
                     if obj.get("@type") == "Organization" and obj.get("@id") == PUBLISHER_ID:
-                        assert_ok(len(obj.get("sameAs", [])) == 4, f"{path.name}: publisher sameAs expected 4 profiles")
+                        assert_ok(len(obj.get("sameAs", [])) == 4, f"{rel}: publisher sameAs expected 4 profiles")
                         has_pub = True
                     if obj.get("@type") == "SoftwareApplication" and obj.get("@id") == APP_ID:
-                        assert_ok(len(obj.get("sameAs", [])) == 2, f"{path.name}: SoftwareApplication sameAs expected 2 product listings")
+                        assert_ok(len(obj.get("sameAs", [])) == 2, f"{rel}: SoftwareApplication sameAs expected 2 product listings")
                         has_app = True
                     for v in obj.values():
                         walk(v)
@@ -179,12 +191,12 @@ def main() -> int:
 
             for raw in p.jsonld_blocks:
                 walk(json.loads(raw))
-            assert_ok(has_pub and has_app and PUBLISHER_ID in ids_defined and APP_ID in ids_defined, f"{path.name}: incomplete publisher/app entity graph")
+            assert_ok(has_pub and has_app and PUBLISHER_ID in ids_defined and APP_ID in ids_defined, f"{rel}: incomplete publisher/app entity graph")
 
     assert_ok(len(tokens) == 1, "Inconsistent campaign tokens across pages")
     if () in tokens:
         print("PENDING — App Store Connect provider token required for attribution")
-    print("PASS — servicebinder-docs verified (7 HTML pages, AAA dark CTA contrast, exact canonicals, relative favicons, Smart App Banners, strict ct/mt query, clean Publisher vs SoftwareApplication Schema)")
+    print("PASS — servicebinder-docs verified (10 HTML pages incl. /tools/receipt-redaction/, exact canonicals, relative favicons, Smart App Banners, strict pt/ct/mt attribution, clean Schema graph)")
     return 0
 
 
