@@ -848,6 +848,155 @@ button:disabled {
   }
 }
 
+/* 200% PRE-DOWNLOAD MASK EDGE CHECK DIALOG */
+.edge-dialog {
+  width: min(920px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  background: #0F172A;
+  color: #F8FAFC;
+  box-shadow: 0 24px 64px rgba(2, 6, 23, 0.55);
+  overflow: hidden;
+}
+.edge-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(2px);
+}
+.edge-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.edge-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid #1E293B;
+}
+.edge-dialog-head h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.08rem;
+  color: #FFFFFF;
+}
+.edge-dialog-head p {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #CBD5E1;
+}
+.edge-close-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1E293B;
+  color: #E2E8F0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.edge-close-btn:hover {
+  background: #334155;
+}
+.edge-crop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 18px;
+  overflow-y: auto;
+}
+.edge-crop-card {
+  border: 1px solid #1E293B;
+  border-radius: 10px;
+  background: #111827;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.edge-crop-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+.edge-crop-meta strong {
+  color: #F8FAFC;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.edge-crop-meta span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: #93C5FD;
+  flex-shrink: 0;
+}
+.edge-crop-frame {
+  overflow: auto;
+  max-height: 210px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #0B1120;
+  padding: 6px;
+}
+.edge-crop-frame canvas {
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.25);
+}
+.edge-crop-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #CBD5E1;
+  cursor: pointer;
+}
+.edge-crop-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: #2563EB;
+}
+.edge-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid #1E293B;
+  background: #0B1120;
+}
+.edge-dialog-status {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: #93C5FD;
+}
+.edge-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .edge-crop-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .edge-dialog-head, .edge-dialog-foot {
+    padding: 12px;
+  }
+}
+
 /* 1-PAGE US LETTER BUYER PROOF PRINT */
 @media print {
   @page {
@@ -950,6 +1099,7 @@ button:disabled {
             <button type="button" class="btn-dark-ghost" id="add-box-btn" title="Add custom blackout box (nudge with Arrow keys)">+ Box</button>
             <button type="button" class="btn-dark-ghost" id="undo-box-btn" disabled title="Remove last custom box">Undo</button>
             <button type="button" class="btn-dark-ghost" id="zoom-btn" aria-pressed="false">Zoom 1.8×</button>
+            <button type="button" class="btn-dark-ghost" id="edge-check-btn" title="Inspect each blackout bar at 200% with surrounding margin before saving">200% Check</button>
           </div>
         </div>
 
@@ -1109,6 +1259,24 @@ button:disabled {
       </div>
     </div>
   </footer>
+
+  <dialog id="edge-check-dialog" class="edge-dialog no-print" aria-labelledby="edge-dialog-title">
+    <div class="edge-dialog-head">
+      <div>
+        <h2 id="edge-dialog-title">200% Redaction Edge Check</h2>
+        <p>Rendered directly from the flattened export bitmap with surrounding margin. Scan outside every black bar for peeking house numbers, phone digits, or handwritten notes before saving.</p>
+      </div>
+      <button type="button" class="edge-close-btn" id="edge-close-btn" aria-label="Close 200% edge check">×</button>
+    </div>
+    <div class="edge-crop-grid" id="edge-crop-grid"></div>
+    <div class="edge-dialog-foot">
+      <span class="edge-dialog-status" id="edge-dialog-status">0 ZONES AT 200%</span>
+      <div class="edge-dialog-actions">
+        <button type="button" class="btn-dark-ghost" id="edge-back-btn">Back &amp; Adjust</button>
+        <button type="button" class="btn-cobalt" id="edge-confirm-download-btn">Confirmed · Download Buyer JPG</button>
+      </div>
+    </div>
+  </dialog>
 
   <script>/**
  * ServiceBinder Receipt Redactor & Flipper Profit Ledger — Deterministic Pass-2 Engine
@@ -1724,6 +1892,7 @@ function renderLedgerAndControls() {
 
   document.getElementById("download-jpg-btn").disabled = !canExportSafeCopy;
   document.getElementById("print-sheet-btn").disabled = !canExportSafeCopy;
+  document.getElementById("edge-check-btn").disabled = !canExportSafeCopy;
 
   const secPill = document.getElementById("security-pill");
   const hintEl = document.getElementById("drag-hint");
@@ -2007,7 +2176,7 @@ document.getElementById("zoom-btn").addEventListener("click", () => {
 });
 
 // Export pixel-flattened, EXIF-free Buyer Copy JPEG with neutral filename
-document.getElementById("download-jpg-btn").addEventListener("click", () => {
+function triggerBuyerJpgDownload() {
   const activeBoxes = getActiveRedactionBoxes({ ...state, viewMode: "after" });
   if (activeBoxes.length === 0) return;
   state.viewMode = "after";
@@ -2031,6 +2200,117 @@ document.getElementById("download-jpg-btn").addEventListener("click", () => {
     "image/jpeg",
     0.92
   );
+}
+
+document.getElementById("download-jpg-btn").addEventListener("click", triggerBuyerJpgDownload);
+
+// 200% per-mask edge inspection modal (rendered from exact flattened export bitmap + margin)
+const edgeDialog = document.getElementById("edge-check-dialog");
+const edgeCropGrid = document.getElementById("edge-crop-grid");
+const edgeDialogStatus = document.getElementById("edge-dialog-status");
+
+function updateEdgeCheckedStatus(totalCount) {
+  const checked = edgeCropGrid.querySelectorAll('input[type="checkbox"]:checked').length;
+  edgeDialogStatus.textContent = `${totalCount} ZONE${totalCount > 1 ? "S" : ""} AT 200% · ${checked}/${totalCount} CONFIRMED`;
+}
+
+function openEdgeCheckDialog() {
+  const activeBoxes = getActiveRedactionBoxes({ ...state, viewMode: "after" });
+  if (activeBoxes.length === 0) return;
+  state.viewMode = "after";
+
+  // Capture exact flattened export bitmap (zero preview overlays)
+  renderCanvas(false);
+  const W = canvas.width;
+  const H = canvas.height;
+  const snapshot = document.createElement("canvas");
+  snapshot.width = W;
+  snapshot.height = H;
+  snapshot.getContext("2d").drawImage(canvas, 0, 0);
+  renderCanvas(true);
+  renderLedgerAndControls();
+
+  edgeCropGrid.textContent = "";
+  activeBoxes.forEach((b, idx) => {
+    const rx = Math.max(0, Math.floor(b.x * W));
+    const ry = Math.max(0, Math.floor(b.y * H));
+    const right = Math.min(W, Math.ceil((b.x + b.w) * W));
+    const bottom = Math.min(H, Math.ceil((b.y + b.h) * H));
+    const rw = Math.max(1, right - rx);
+    const rh = Math.max(1, bottom - ry);
+
+    // Generous surrounding margin outside the blackout bar so peeking digits or handwriting show clearly
+    const padX = Math.max(48, Math.round(rw * 0.25));
+    const padY = Math.max(36, Math.round(rh * 0.45));
+    const sx = Math.max(0, rx - padX);
+    const sy = Math.max(0, ry - padY);
+    const ex = Math.min(W, rx + rw + padX);
+    const ey = Math.min(H, ry + rh + padY);
+    const sw = Math.max(1, ex - sx);
+    const sh = Math.max(1, ey - sy);
+
+    const card = document.createElement("article");
+    card.className = "edge-crop-card";
+
+    const meta = document.createElement("div");
+    meta.className = "edge-crop-meta";
+    const title = document.createElement("strong");
+    title.textContent = `Zone ${idx + 1} · ${b.label || "Custom Redaction"}`;
+    const badge = document.createElement("span");
+    badge.textContent = `200% · +${padX}×${padY}px`;
+    meta.append(title, badge);
+
+    const frame = document.createElement("div");
+    frame.className = "edge-crop-frame";
+    const cropCanvas = document.createElement("canvas");
+    cropCanvas.width = sw * 2;
+    cropCanvas.height = sh * 2;
+    cropCanvas.style.width = `${sw * 2}px`;
+    cropCanvas.style.height = `${sh * 2}px`;
+    cropCanvas.setAttribute("aria-label", `200 percent zoom crop of ${b.label || "redaction zone"} with surrounding margin`);
+    const cctx = cropCanvas.getContext("2d");
+    cctx.imageSmoothingEnabled = true;
+    cctx.drawImage(snapshot, sx, sy, sw, sh, 0, 0, sw * 2, sh * 2);
+    frame.appendChild(cropCanvas);
+
+    const checkLabel = document.createElement("label");
+    checkLabel.className = "edge-crop-check";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.addEventListener("change", () => updateEdgeCheckedStatus(activeBoxes.length));
+    const checkText = document.createElement("span");
+    checkText.textContent = "Checked edges & margin — no peeking digits or handwriting";
+    checkLabel.append(cb, checkText);
+
+    card.append(meta, frame, checkLabel);
+    edgeCropGrid.appendChild(card);
+
+    // Center the scrollable crop viewport on the blackout bar
+    requestAnimationFrame(() => {
+      const targetLeft = Math.max(0, (rx - sx) * 2 - 48);
+      const targetTop = Math.max(0, (ry - sy) * 2 - 32);
+      frame.scrollLeft = targetLeft;
+      frame.scrollTop = targetTop;
+    });
+  });
+
+  updateEdgeCheckedStatus(activeBoxes.length);
+  if (typeof edgeDialog.showModal === "function") {
+    edgeDialog.showModal();
+  } else {
+    edgeDialog.setAttribute("open", "");
+  }
+}
+
+document.getElementById("edge-check-btn").addEventListener("click", openEdgeCheckDialog);
+document.getElementById("edge-close-btn").addEventListener("click", () => edgeDialog.close());
+document.getElementById("edge-back-btn").addEventListener("click", () => edgeDialog.close());
+document.getElementById("edge-confirm-download-btn").addEventListener("click", () => {
+  edgeDialog.close();
+  triggerBuyerJpgDownload();
+});
+edgeDialog.addEventListener("click", (ev) => {
+  if (ev.target === edgeDialog) edgeDialog.close();
 });
 
 // Always enforce flattened redacted bitmap during native print (even if user hits Cmd+P in Before view!)
