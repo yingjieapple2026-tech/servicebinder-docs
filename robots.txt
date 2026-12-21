@@ -1,19 +1,37 @@
-User-agent: Googlebot
+User-Agent: *
+User-Agent: Googlebot
+User-Agent: Bingbot
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ClaudeBot
+User-Agent: Claude-SearchBot
+User-Agent: PerplexityBot
+User-Agent: CCBot
 Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: *
-Allow: /
+Allow: /servicebinder-docs/_next/static/
+Allow: /servicebinder-docs/assets/
+Allow: /servicebinder-docs/images/
+Allow: /servicebinder-docs/fonts/
+Allow: /servicebinder-docs/samples/
+Allow: /servicebinder-docs/favicon
+Allow: /servicebinder-docs/icon-
+Allow: /servicebinder-docs/apple-touch-icon
+Allow: /servicebinder-docs/og-card.png
+Allow: /servicebinder-docs/og-image.png
+Disallow: /servicebinder-docs/api$
+Disallow: /servicebinder-docs/api/
+Disallow: /servicebinder-docs/admin$
+Disallow: /servicebinder-docs/admin/
+Disallow: /servicebinder-docs/login$
+Disallow: /servicebinder-docs/login/
+Disallow: /servicebinder-docs/account$
+Disallow: /servicebinder-docs/account/
+Disallow: /servicebinder-docs/dashboard$
+Disallow: /servicebinder-docs/dashboard/
+Disallow: /servicebinder-docs/user$
+Disallow: /servicebinder-docs/user/
+Disallow: /servicebinder-docs/auth$
+Disallow: /servicebinder-docs/auth/
+Disallow: /servicebinder-docs/*?*
 
 Sitemap: https://yingjieapple2026-tech.github.io/servicebinder-docs/sitemap.xml
