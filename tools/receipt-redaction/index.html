@@ -1058,8 +1058,8 @@ button:disabled {
       </div>
 
       <div class="topbar-cta">
-        <a class="btn-outline" href="../../">Binder Home</a>
-        <a class="btn-outline" id="top-appstore-link" data-campaign="receipt_redaction_v1" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?pt=129954473&amp;ct=receipt_redaction_v1&amp;mt=8" target="_blank" rel="noopener">iPhone App (Free 5-Log Trial) ↗</a>
+        <a class="btn-outline" href="../../" target="_blank" rel="noopener noreferrer">Binder Home</a>
+        <a class="btn-outline" id="top-appstore-link" data-campaign="receipt_redaction_v1" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?pt=129954473&amp;ct=receipt_redaction_v1&amp;mt=8" target="_blank" rel="noopener noreferrer">iPhone App (Free 5-Log Trial) ↗</a>
       </div>
     </div>
   </header>
@@ -1182,7 +1182,7 @@ button:disabled {
 
           <div class="upsell-box no-print">
             <p><strong>Organizing multiple shop receipts on iPhone?</strong> ServiceBinder includes <strong>1 vehicle &amp; 5 full offline Apple Vision OCR logs free forever</strong>. Attach your redacted JPGs and unlock unlimited vehicles &amp; clean multi-page R1..Rn PDF packets for a one-time <strong>$19.99 Lifetime Pro</strong> purchase.</p>
-            <a class="btn-outline btn-full" id="card-appstore-link" data-campaign="receipt_redaction_v1" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?pt=129954473&amp;ct=receipt_redaction_v1&amp;mt=8" target="_blank" rel="noopener">Try ServiceBinder Free on the App Store (iOS 17+) ↗</a>
+            <a class="btn-outline btn-full" id="card-appstore-link" data-campaign="receipt_redaction_v1" href="https://apps.apple.com/us/app/servicebinder-car-log-pdf/id6844773832?pt=129954473&amp;ct=receipt_redaction_v1&amp;mt=8" target="_blank" rel="noopener noreferrer">Try ServiceBinder Free on the App Store (iOS 17+) ↗</a>
           </div>
         </div>
       </aside>
@@ -1251,11 +1251,11 @@ button:disabled {
     <div class="footer-inner">
       <span>ServiceBinder Local Receipt Workbench · Masks user-selected regions into a fresh local JPEG bitmap and strips camera EXIF headers. Always inspect masked bounds before sharing; never alter VIN, odometer readings, or mechanical history. Verified Dec 2026.</span>
       <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;">
-        <a href="../../">ServiceBinder Home</a>
-        <a href="../../prepare-service-records-bring-a-trailer-cars-and-bids.html">Bring a Trailer &amp; Cars &amp; Bids Receipt Guide</a>
-        <a href="../../intakedrive-vs-flipodo-vs-servicebinder.html">IntakeDrive vs. Flipodo vs. ServiceBinder</a>
-        <a href="../../privacy.html">Privacy Policy</a>
-        <a href="../../support.html">Support</a>
+        <a href="../../" target="_blank" rel="noopener noreferrer">ServiceBinder Home</a>
+        <a href="../../prepare-service-records-bring-a-trailer-cars-and-bids.html" target="_blank" rel="noopener noreferrer">Bring a Trailer &amp; Cars &amp; Bids Receipt Guide</a>
+        <a href="../../intakedrive-vs-flipodo-vs-servicebinder.html" target="_blank" rel="noopener noreferrer">IntakeDrive vs. Flipodo vs. ServiceBinder</a>
+        <a href="../../privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="../../support.html" target="_blank" rel="noopener noreferrer">Support</a>
       </div>
     </div>
   </footer>
@@ -1998,10 +1998,129 @@ function renderLedgerAndControls() {
   }
 }
 
+const LEDGER_IDS = ["in-buy", "in-fee", "in-trans", "in-recon", "in-sale"];
+const WORKBENCH_SESSION_KEY = "sb_receipt_workbench_v1";
+const MAX_SESSION_BYTES = 2048;
+
+let sessionReady = false;
+let storageWriteFailed = false;
+let lastSavedSessionRaw = null;
+
+function readLedgerValues() {
+  const out = {};
+  for (const id of LEDGER_IDS) out[id] = document.getElementById(id).value;
+  return out;
+}
+
+function sanitizeLedgerString(val, fallback) {
+  if (typeof val !== "string" && typeof val !== "number") return fallback;
+  const trimmed = String(val).trim();
+  if (trimmed === "") return "";
+  if (trimmed.length > 64) return fallback;
+  const parsed = parseMoneyInput(trimmed);
+  if (!parsed.valid) return fallback;
+  return String(parsed.value);
+}
+
+function getDefaultLedgerMap(sampleId) {
+  const defaults = SAMPLE_INVOICES[sampleId].flipDefaults;
+  return {
+    "in-buy": String(defaults.buyPrice),
+    "in-fee": String(defaults.buyerFee),
+    "in-trans": String(defaults.transportCost),
+    "in-recon": String(defaults.reconCost),
+    "in-sale": String(defaults.targetSalePrice)
+  };
+}
+
+function saveWorkbenchSession() {
+  if (!sessionReady || state.isCustomUpload) return;
+  try {
+    const sampleId = typeof state.sampleId === "string" && Object.prototype.hasOwnProperty.call(SAMPLE_INVOICES, state.sampleId)
+      ? state.sampleId
+      : "crv-r2";
+    const fallbackMap = getDefaultLedgerMap(sampleId);
+    const rawLedger = readLedgerValues();
+    const ledger = {};
+    for (const id of LEDGER_IDS) {
+      ledger[id] = sanitizeLedgerString(rawLedger[id], fallbackMap[id]);
+    }
+    const payload = {
+      v: 1,
+      sampleId,
+      hidePii: Boolean(state.hidePii),
+      hidePrices: Boolean(state.hidePrices),
+      ledger
+    };
+    const serialized = JSON.stringify(payload);
+    if (serialized.length > MAX_SESSION_BYTES) {
+      storageWriteFailed = true;
+      return;
+    }
+    sessionStorage.setItem(WORKBENCH_SESSION_KEY, serialized);
+    lastSavedSessionRaw = serialized;
+    storageWriteFailed = false;
+  } catch {
+    storageWriteFailed = true;
+  }
+}
+
+function parseWorkbenchSession(raw) {
+  if (typeof raw !== "string" || !raw || raw.length > MAX_SESSION_BYTES) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || parsed.v !== 1) return null;
+    const sampleId = typeof parsed.sampleId === "string" && Object.prototype.hasOwnProperty.call(SAMPLE_INVOICES, parsed.sampleId)
+      ? parsed.sampleId
+      : "crv-r2";
+    const defaultMap = getDefaultLedgerMap(sampleId);
+    const rawLedger = parsed.ledger && typeof parsed.ledger === "object" && !Array.isArray(parsed.ledger)
+      ? parsed.ledger
+      : {};
+    const ledger = {};
+    for (const id of LEDGER_IDS) {
+      ledger[id] = sanitizeLedgerString(rawLedger[id], defaultMap[id]);
+    }
+    return {
+      raw,
+      sampleId,
+      hidePii: typeof parsed.hidePii === "boolean" ? parsed.hidePii : true,
+      hidePrices: typeof parsed.hidePrices === "boolean" ? parsed.hidePrices : true,
+      ledger
+    };
+  } catch {
+    return null;
+  }
+}
+
+function loadWorkbenchSession() {
+  try {
+    return parseWorkbenchSession(sessionStorage.getItem(WORKBENCH_SESSION_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function syncSampleChips(activeId) {
+  document.querySelectorAll(".sample-chip").forEach((c) => {
+    const active = c.dataset.sample === activeId;
+    c.classList.toggle("is-active", active);
+    c.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function updateAll() {
   renderCanvas(true);
   renderLedgerAndControls();
+  saveWorkbenchSession();
 }
+
+window.addEventListener("beforeunload", (ev) => {
+  const hasUnsavedWork = Boolean((state.isCustomUpload && state.uploadedImg) || state.customBoxes.length > 0);
+  if (!hasUnsavedWork) return;
+  ev.preventDefault();
+  ev.returnValue = "";
+});
 
 // Pointer drawing + pointercancel handling
 function getNormCoords(ev) {
@@ -2172,7 +2291,10 @@ document.getElementById("zoom-btn").addEventListener("click", () => {
 });
 
 ["in-buy", "in-fee", "in-trans", "in-recon", "in-sale"].forEach((id) => {
-  document.getElementById(id).addEventListener("input", () => renderLedgerAndControls());
+  document.getElementById(id).addEventListener("input", () => {
+    renderLedgerAndControls();
+    saveWorkbenchSession();
+  });
 });
 
 // Export pixel-flattened, EXIF-free Buyer Copy JPEG with neutral filename
@@ -2335,11 +2457,63 @@ document.getElementById("print-sheet-btn").addEventListener("click", () => {
   updateAll();
 });
 
-applySampleDefaults("crv-r2");
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => updateAll());
+const restoredSession = loadWorkbenchSession();
+if (restoredSession) {
+  applySampleDefaults(restoredSession.sampleId);
+  state.hidePii = restoredSession.hidePii;
+  state.hidePrices = restoredSession.hidePrices;
+  for (const id of LEDGER_IDS) {
+    document.getElementById(id).value = restoredSession.ledger[id];
+  }
+  syncSampleChips(restoredSession.sampleId);
+  lastSavedSessionRaw = restoredSession.raw;
+} else {
+  applySampleDefaults("crv-r2");
 }
-updateAll();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    renderCanvas(true);
+    renderLedgerAndControls();
+  });
+}
+renderCanvas(true);
+renderLedgerAndControls();
+sessionReady = true;
+
+window.addEventListener("pageshow", (ev) => {
+  if (!ev.persisted || storageWriteFailed) return;
+  const hasLiveReceipt = Boolean((state.isCustomUpload && state.uploadedImg) || state.customBoxes.length > 0);
+  if (hasLiveReceipt) return;
+  let currentRaw = null;
+  try {
+    currentRaw = sessionStorage.getItem(WORKBENCH_SESSION_KEY);
+  } catch {
+    return;
+  }
+  if (currentRaw === lastSavedSessionRaw) return;
+  if (edgeDialog.open) edgeDialog.close();
+  const persisted = parseWorkbenchSession(currentRaw);
+  sessionReady = false;
+  if (persisted) {
+    applySampleDefaults(persisted.sampleId);
+    state.hidePii = persisted.hidePii;
+    state.hidePrices = persisted.hidePrices;
+    for (const id of LEDGER_IDS) {
+      document.getElementById(id).value = persisted.ledger[id];
+    }
+    syncSampleChips(persisted.sampleId);
+    lastSavedSessionRaw = persisted.raw;
+  } else {
+    applySampleDefaults("crv-r2");
+    state.hidePii = true;
+    state.hidePrices = true;
+    syncSampleChips("crv-r2");
+    lastSavedSessionRaw = null;
+  }
+  renderCanvas(true);
+  renderLedgerAndControls();
+  sessionReady = true;
+});
 </script>
 </body>
 </html>
